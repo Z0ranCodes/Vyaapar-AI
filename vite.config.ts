@@ -112,6 +112,13 @@ function geminiDevProxyPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), geminiDevProxyPlugin()],
+
+  preview: {
+    host: '0.0.0.0',
+    port: Number(process.env.PORT) || 4173,
+    allowedHosts: ['vyaapar-ai-production.up.railway.app'],
+  },
+
   build: {
     target: 'esnext',
   },
